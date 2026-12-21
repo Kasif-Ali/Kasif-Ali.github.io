@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Kasif Ali — Aspiring Data Analyst skilled in SQL, Excel, Python and Power BI. Based in Jamshedpur, open to Data Analyst Intern and Junior Data Analyst roles.">
+<link rel="icon" href="data:,">
+<title>Kasif Ali — Aspiring Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#081a33; --navy-2:#0b2547; --navy-3:#10325e;
+    --teal:#0ea5a4; --teal-bright:#2dd4bf; --teal-soft:#ccfbf1;
+    --bg:#f4f7fb; --surface:#ffffff; --surface-2:#eef3f9;
+    --ink:#0b1c33; --muted:#54687f; --line:#dce5ef;
+    --on-navy:#eaf2fb; --on-navy-muted:#a9bed6;
+    --radius:18px;
+    --shadow:0 18px 45px rgba(8,26,51,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#050f1e; --surface:#0a1d36; --surface-2:#0d2544;
+      --ink:#eaf2fb; --muted:#a9bed6; --line:#1b3658;
+      --shadow:0 18px 45px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--navy) 92%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(45,212,191,.22);color:var(--on-navy);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:"Sora",sans-serif;font-weight:700;font-size:1.02rem;min-height:44px}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--teal-bright),#0e7490);color:#04202b;
+    font-weight:800;font-size:.92rem;letter-spacing:.02em;
+  }
+  .brand small{display:block;font-family:"Manrope",sans-serif;font-weight:600;font-size:.72rem;color:var(--on-navy-muted);letter-spacing:.04em}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:4px}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:.92rem;color:var(--on-navy-muted);
+    padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-cta{
+    background:var(--teal-bright)!important;color:#04202b!important;font-weight:800!important;
+    padding:10px 18px!important;border-radius:999px!important;margin-left:8px;
+  }
+  .nav-cta:hover{background:#5eead4!important}
+  @media (max-width:760px){
+    .nav-links a:not(.nav-cta){display:none}
+    .brand small{display:none}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(720px 420px at 88% -10%,rgba(45,212,191,.28),transparent 62%),
+      radial-gradient(560px 380px at -8% 110%,rgba(14,116,144,.35),transparent 60%),
+      linear-gradient(160deg,var(--navy-3) 0%,var(--navy-2) 46%,var(--navy) 100%);
+    color:var(--on-navy);overflow:hidden;position:relative;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:linear-gradient(rgba(169,190,214,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(169,190,214,.07) 1px,transparent 1px);
+    background-size:54px 54px;
+    mask-image:linear-gradient(to bottom,black 55%,transparent 100%);
+    -webkit-mask-image:linear-gradient(to bottom,black 55%,transparent 100%);
+  }
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;padding:72px 0 64px;align-items:center}
+  .availability{
+    display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;
+    border:1px solid rgba(45,212,191,.45);background:rgba(45,212,191,.10);
+    font-size:.85rem;font-weight:700;color:#99f6e4;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--teal-bright);box-shadow:0 0 0 0 rgba(45,212,191,.55);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+  .hero h1{font-size:clamp(2.6rem,6.2vw,4.3rem);font-weight:800;margin:22px 0 6px;color:#fff}
+  .hero .role{font-family:"Sora",sans-serif;font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:600;color:var(--teal-bright)}
+  .hero .lede{margin-top:18px;max-width:34rem;color:var(--on-navy-muted);font-size:1.06rem}
+  .hero .lede strong{color:var(--on-navy)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:.93rem;color:var(--on-navy-muted);font-weight:600}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta svg{color:var(--teal-bright);flex:none}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:13px 24px;border-radius:999px;
+    font-weight:800;font-size:.97rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;
+    font-family:inherit;transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--teal-bright);color:#04202b}
+  .btn-primary:hover{background:#5eead4}
+  .btn-ghost{border-color:rgba(169,190,214,.45);color:var(--on-navy);background:rgba(255,255,255,.04)}
+  .btn-ghost:hover{border-color:var(--teal-bright);color:#fff}
+
+  .hero-card{
+    background:rgba(255,255,255,.055);border:1px solid rgba(169,190,214,.24);border-radius:22px;
+    padding:26px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .hero-card h2{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted);font-weight:700}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .stat{background:rgba(4,18,36,.45);border:1px solid rgba(169,190,214,.16);border-radius:15px;padding:16px}
+  .stat b{display:block;font-family:"Sora",sans-serif;font-size:1.55rem;color:#fff;line-height:1.1}
+  .stat b em{font-style:normal;color:var(--teal-bright)}
+  .stat span{font-size:.83rem;color:var(--on-navy-muted);font-weight:600}
+  .hero-stack{margin-top:20px;padding-top:20px;border-top:1px solid rgba(169,190,214,.18)}
+  .hero-stack p{font-size:.83rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--on-navy-muted);margin-bottom:11px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    padding:7px 14px;border-radius:999px;font-size:.88rem;font-weight:700;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  .hero .chip{background:rgba(45,212,191,.13);color:#99f6e4;border:1px solid rgba(45,212,191,.32)}
+
+  /* ---------- Sections ---------- */
+  section{padding:76px 0 8px;scroll-margin-top:64px}
+  .sec-head{max-width:40rem;margin-bottom:36px}
+  .sec-tag{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:600;
+    color:var(--teal);letter-spacing:.06em;margin-bottom:10px;
+  }
+  @media (prefers-color-scheme: dark){.sec-tag{color:var(--teal-bright)}}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:700}
+  .sec-head p{color:var(--muted);margin-top:12px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+  .about-grid .body-text p{color:var(--muted);margin-bottom:16px;font-size:1.03rem}
+  .about-grid .body-text strong{color:var(--ink)}
+  .focus-list{display:grid;gap:14px}
+  .focus{
+    display:flex;gap:16px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);
+  }
+  .focus-icon{
+    width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--navy-2),var(--navy-3));color:var(--teal-bright);
+  }
+  .focus h3{font-size:1.04rem;margin-bottom:4px}
+  .focus p{color:var(--muted);font-size:.94rem}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .skill-group h3{font-size:1rem;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .skill-group h3 svg{color:var(--teal)}
+  .skill-group .chip{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+  .skill-group .chip.hot{background:var(--navy-2);color:#99f6e4;border-color:var(--navy-2)}
+
+  /* Projects */
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .project{
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;
+  }
+  .project-visual{
+    height:190px;position:relative;overflow:hidden;flex:none;
+    background:linear-gradient(150deg,var(--navy-3),var(--navy));
+  }
+  .project-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .project-badge{
+    position:absolute;top:16px;left:16px;z-index:2;padding:6px 13px;border-radius:999px;
+    background:rgba(4,18,36,.72);color:#99f6e4;border:1px solid rgba(45,212,191,.4);
+    font-size:.79rem;font-weight:800;letter-spacing:.05em;
+  }
+  .project-body{padding:26px;display:flex;flex-direction:column;gap:13px;flex:1}
+  .project-body h3{font-size:1.32rem;font-weight:700}
+  .project-body>p{color:var(--muted);font-size:.98rem}
+  .project-tools{display:flex;flex-wrap:wrap;gap:7px}
+  .project-tools .chip{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font-size:.82rem;padding:5px 12px;min-height:32px}
+  .project-points{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:.94rem}
+  .project-points li{display:flex;gap:10px;align-items:flex-start}
+  .project-points svg{color:var(--teal);flex:none;margin-top:4px}
+  .project-link{
+    margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:9px;
+    font-weight:800;color:var(--teal);text-decoration:none;min-height:44px;font-size:.98rem;
+  }
+  @media (prefers-color-scheme: dark){.project-link{color:var(--teal-bright)}}
+  .project-link:hover{text-decoration:underline;text-underline-offset:4px}
+  .project-link .arrow{transition:transform .15s ease}
+  .project-link:hover .arrow{transform:translate(2px,-2px)}
+
+  /* Education + certs */
+  .edu-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+  .timeline{position:relative;padding-left:30px;display:grid;gap:30px}
+  .timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .t-item{position:relative}
+  .t-item::before{
+    content:"";position:absolute;left:-30px;top:6px;width:18px;height:18px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--teal);
+  }
+  .t-item.current::before{background:var(--teal-bright);border-color:var(--teal)}
+  .t-when{font-family:"JetBrains Mono",monospace;font-size:.82rem;font-weight:600;color:var(--teal)}
+  @media (prefers-color-scheme: dark){.t-when{color:var(--teal-bright)}}
+  .t-item h3{font-size:1.14rem;margin:5px 0 3px}
+  .t-item .where{color:var(--muted);font-size:.96rem}
+  .t-score{
+    display:inline-flex;margin-top:10px;padding:5px 13px;border-radius:999px;font-size:.85rem;font-weight:800;
+    background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
+  }
+  .cert-list{display:grid;gap:14px}
+  .cert{
+    display:flex;gap:16px;align-items:flex-start;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);
+  }
+  .cert-icon{
+    width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#0e7490,var(--teal));color:#ecfeff;
+  }
+  .cert h3{font-size:1.02rem;margin-bottom:3px}
+  .cert p{color:var(--muted);font-size:.92rem}
+
+  /* Open to work */
+  .open-banner{
+    margin-top:76px;border-radius:24px;padding:42px;color:var(--on-navy);position:relative;overflow:hidden;
+    background:
+      radial-gradient(520px 300px at 100% 0%,rgba(45,212,191,.30),transparent 60%),
+      linear-gradient(140deg,var(--navy-3),var(--navy));
+  }
+  .open-banner h2{color:#fff;font-size:clamp(1.5rem,3.4vw,2.1rem);max-width:32rem}
+  .open-banner p{color:var(--on-navy-muted);margin-top:12px;max-width:36rem}
+  .open-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .open-tags .chip{background:rgba(255,255,255,.08);border:1px solid rgba(169,190,214,.35);color:var(--on-navy)}
+  .open-tags .chip.hot{background:var(--teal-bright);color:#04202b;border-color:var(--teal-bright)}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .contact-card{
+    display:flex;gap:17px;align-items:center;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);text-decoration:none;min-height:88px;
+  }
+  a.contact-card:hover{border-color:var(--teal)}
+  .contact-icon{
+    width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--navy-2),var(--navy-3));color:var(--teal-bright);
+  }
+  .contact-card small{display:block;color:var(--muted);font-weight:700;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase}
+  .contact-card b{font-size:clamp(.92rem,3.8vw,1.02rem);overflow-wrap:anywhere}
+  .copy-btn{
+    margin-left:auto;flex:none;min-height:42px;padding:9px 17px;border-radius:999px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);
+    font-family:inherit;font-weight:800;font-size:.88rem;
+  }
+  .copy-btn:hover{border-color:var(--teal);color:var(--teal)}
+
+  footer{margin-top:80px;background:var(--navy);color:var(--on-navy-muted);padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+  .foot-in b{color:#fff;font-family:"Sora",sans-serif}
+  .foot-links{display:flex;gap:6px;flex-wrap:wrap}
+  .foot-links a{color:var(--on-navy-muted);text-decoration:none;font-weight:700;font-size:.93rem;padding:9px 13px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+  .foot-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+
+  /* Sections are visible by default; reveal is a JS-added enhancement only. */
+  .reveal{opacity:1}
+  html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  html.js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){html.js .reveal{opacity:1;transform:none}}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;gap:38px;padding:52px 0 52px}
+    .about-grid,.edu-grid{grid-template-columns:1fr;gap:32px}
+    .projects-grid,.skills-grid,.contact-grid{grid-template-columns:1fr}
+    section{padding-top:58px}
+    .open-banner{padding:30px 24px;margin-top:58px}
+  }
+  @media (max-width:480px){
+    .wrap{width:calc(100% - 32px)}
+    .cta-row .btn{flex:1 1 auto;justify-content:center}
+    .stat-grid{gap:11px}
+    .contact-card{padding:19px}
+    .copy-btn{padding:9px 13px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Kasif Ali — back to top">
+      <span class="brand-mark" aria-hidden="true">KA</span>
+      <span>Kasif Ali<small>Aspiring Data Analyst</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Portfolio sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a class="nav-cta" href="#contact">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="availability"><span class="dot" aria-hidden="true"></span> Open to Data Analyst Intern &amp; Junior Data Analyst roles</span>
+        <h1>Kasif Ali</h1>
+        <p class="role">Aspiring Data Analyst</p>
+        <p class="lede">I turn raw data into clear, useful answers with <strong>SQL, Excel, Python and Power BI</strong> — cleaning messy datasets, analysing patterns, and building dashboards people can actually read.</p>
+        <div class="hero-meta">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Jamshedpur, Jharkhand, India
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Pune · Remote · Hybrid
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/></svg>
+            MCA Pursuing
+          </span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projects">View My Projects
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/kasif-ali-data-analyst/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/Kasif-Ali" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="mailto:alikasif030@gmail.com?subject=Resume%20Request%20%E2%80%94%20Kasif%20Ali">Request Resume</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Profile at a glance">
+        <h2>At a Glance</h2>
+        <div class="stat-grid">
+          <div class="stat"><b>3,900</b><span>Records analysed in my shopping behaviour project</span></div>
+          <div class="stat"><b>2</b><span>Data projects linked on GitHub</span></div>
+          <div class="stat"><b>8.13</b><span>CGPA · BSc IT (71.43%)</span></div>
+          <div class="stat"><b>4</b><span>Core tools — SQL, Excel, Python, Power BI</span></div>
+        </div>
+        <div class="hero-stack">
+          <p>Core Stack</p>
+          <div class="chips">
+            <span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Python</span>
+            <span class="chip">Power BI</span><span class="chip">Pandas</span><span class="chip">PostgreSQL</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">01 · ABOUT</span>
+        <h2>Data, made clear and useful</h2>
+      </div>
+      <div class="about-grid">
+        <div class="body-text reveal">
+          <p>I'm <strong>Kasif Ali</strong>, an aspiring data analyst from Jamshedpur with a <strong>BSc in Information Technology</strong> and an <strong>MCA currently in progress</strong>. My work sits at the point where raw, messy data becomes a decision someone can act on.</p>
+          <p>So far that has meant analysing <strong>3,900 customer shopping records</strong> with Python, SQL and Power BI, and building a <strong>Power BI dashboard for mobile sales</strong> — covering data cleaning, analysis and dashboard reporting.</p>
+          <p>I'm now looking for a <strong>Data Analyst Intern or Junior Data Analyst</strong> role where I can keep building that craft on real business problems — in <strong>Pune, remote, or hybrid</strong>.</p>
+        </div>
+        <div class="focus-list">
+          <div class="focus reveal">
+            <span class="focus-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+            </span>
+            <div>
+              <h3>Clean &amp; Prepare</h3>
+              <p>Data cleaning and shaping in Excel, Python (Pandas, NumPy) and Power Query, so analysis starts from data that can be trusted.</p>
+            </div>
+          </div>
+          <div class="focus reveal">
+            <span class="focus-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            </span>
+            <div>
+              <h3>Analyse &amp; Query</h3>
+              <p>SQL and PostgreSQL queries plus Python analysis to find patterns, compare segments and answer specific business questions.</p>
+            </div>
+          </div>
+          <div class="focus reveal">
+            <span class="focus-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </span>
+            <div>
+              <h3>Visualise &amp; Report</h3>
+              <p>Power BI dashboards with DAX measures and clear visual reporting that turns findings into something a team can use.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">02 · SKILLS</span>
+        <h2>Tools I work with</h2>
+        <p>The stack behind my projects — from querying and cleaning data to dashboards and reporting.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+            Querying &amp; Databases
+          </h3>
+          <div class="chips">
+            <span class="chip hot">SQL</span><span class="chip">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+            Programming &amp; Analysis
+          </h3>
+          <div class="chips">
+            <span class="chip hot">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip hot">Excel</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            Business Intelligence
+          </h3>
+          <div class="chips">
+            <span class="chip hot">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            Core Strengths
+          </h3>
+          <div class="chips">
+            <span class="chip">Data Cleaning</span><span class="chip">Data Analysis</span>
+            <span class="chip">Reporting</span><span class="chip">Data Visualisation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">03 · PROJECTS</span>
+        <h2>Selected work</h2>
+        <p>Two data projects, each linked to its GitHub repository.</p>
+      </div>
+      <div class="projects-grid">
+
+        <article class="project reveal">
+          <div class="project-visual" aria-hidden="true">
+            <span class="project-badge">3,900 RECORDS</span>
+            <svg viewBox="0 0 560 190" preserveAspectRatio="none" role="presentation">
+              <defs>
+                <linearGradient id="barA" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#2dd4bf"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(169,190,214,.16)" stroke-width="1">
+                <line x1="0" y1="48" x2="560" y2="48"/><line x1="0" y1="95" x2="560" y2="95"/><line x1="0" y1="142" x2="560" y2="142"/>
+              </g>
+              <g fill="url(#barA)" opacity=".92">
+                <rect x="52" y="108" width="42" height="82" rx="6"/>
+                <rect x="122" y="76" width="42" height="114" rx="6"/>
+                <rect x="192" y="92" width="42" height="98" rx="6"/>
+                <rect x="262" y="52" width="42" height="138" rx="6"/>
+                <rect x="332" y="68" width="42" height="122" rx="6"/>
+                <rect x="402" y="38" width="42" height="152" rx="6"/>
+                <rect x="472" y="84" width="42" height="106" rx="6"/>
+              </g>
+              <polyline points="73,96 143,64 213,80 283,40 353,56 423,26 493,72" fill="none" stroke="#99f6e4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#04202b" stroke="#99f6e4" stroke-width="2.5">
+                <circle cx="73" cy="96" r="5"/><circle cx="143" cy="64" r="5"/><circle cx="213" cy="80" r="5"/>
+                <circle cx="283" cy="40" r="5"/><circle cx="353" cy="56" r="5"/><circle cx="423" cy="26" r="5"/><circle cx="493" cy="72" r="5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Customer Shopping Behavior Analysis</h3>
+            <p>An end-to-end analysis of <strong>3,900 customer shopping records</strong> — exploring how customers shop and what patterns sit behind their buying behaviour.</p>
+            <div class="project-tools">
+              <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Power BI</span>
+            </div>
+            <ul class="project-points">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cleaned and prepared the dataset for analysis in Python</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Queried customer and purchase patterns with SQL</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Presented the findings in a Power BI dashboard</li>
+            </ul>
+            <a class="project-link" href="https://github.com/Kasif-Ali/customer-shopping-behavior-analysis" target="_blank" rel="noopener">
+              View on GitHub
+              <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-visual" aria-hidden="true">
+            <span class="project-badge">POWER BI DASHBOARD</span>
+            <svg viewBox="0 0 560 190" preserveAspectRatio="none" role="presentation">
+              <defs>
+                <linearGradient id="areaB" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2dd4bf" stop-opacity=".55"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(169,190,214,.16)" stroke-width="1">
+                <line x1="0" y1="48" x2="560" y2="48"/><line x1="0" y1="95" x2="560" y2="95"/><line x1="0" y1="142" x2="560" y2="142"/>
+              </g>
+              <path d="M0,150 C70,138 110,104 170,112 C230,120 260,74 330,80 C400,86 430,44 490,52 C520,56 545,44 560,38 L560,190 L0,190 Z" fill="url(#areaB)"/>
+              <path d="M0,150 C70,138 110,104 170,112 C230,120 260,74 330,80 C400,86 430,44 490,52 C520,56 545,44 560,38" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linecap="round"/>
+              <g fill="none" stroke="rgba(153,246,228,.75)" stroke-width="2">
+                <circle cx="452" cy="118" r="34"/>
+                <path d="M452 118 L452 84 A34 34 0 0 1 481 135 Z" fill="rgba(45,212,191,.55)" stroke="none"/>
+                <path d="M452 118 L481 135 A34 34 0 0 1 428 143 Z" fill="rgba(14,116,144,.7)" stroke="none"/>
+              </g>
+              <g fill="#04202b" stroke="#99f6e4" stroke-width="2.5">
+                <circle cx="170" cy="112" r="5"/><circle cx="330" cy="80" r="5"/><circle cx="490" cy="52" r="5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <h3>Mobile Sales Dashboard</h3>
+            <p>A <strong>Power BI dashboard</strong> built to track and explore mobile sales performance — turning sales data into visuals that are quick to read and easy to act on.</p>
+            <div class="project-tools">
+              <span class="chip">Power BI</span>
+            </div>
+            <ul class="project-points">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Built as a Power BI sales dashboard</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Focused on clear, readable sales reporting</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Designed a clean, at-a-glance dashboard layout</li>
+            </ul>
+            <a class="project-link" href="https://github.com/Kasif-Ali/mobile-sales-dashboard-powerbi" target="_blank" rel="noopener">
+              View on GitHub
+              <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + CERTIFICATIONS -->
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">04 · EDUCATION &amp; CERTIFICATIONS</span>
+        <h2>Background</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="timeline">
+          <div class="t-item current reveal">
+            <span class="t-when">SEP 2026 — PRESENT</span>
+            <h3>MCA — Master of Computer Applications</h3>
+            <p class="where">RVS College of Engineering and Technology · Jharkhand University of Technology (JUT)</p>
+            <span class="t-score">Currently pursuing</span>
+          </div>
+          <div class="t-item reveal">
+            <span class="t-when">2022 — 2026</span>
+            <h3>BSc IT — Bachelor of Science in Information Technology</h3>
+            <p class="where">Karim City College · Kolhan University</p>
+            <span class="t-score">71.43% · CGPA 8.13</span>
+          </div>
+        </div>
+
+        <div class="cert-list">
+          <div class="cert reveal">
+            <span class="cert-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+            </span>
+            <div>
+              <h3>Microsoft Power BI Course</h3>
+              <p>Skill Course in Microsoft Power BI.</p>
+            </div>
+          </div>
+          <div class="cert reveal">
+            <span class="cert-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+            </span>
+            <div>
+              <h3>Tata Data Analytics Virtual Experience</h3>
+              <p>Forage — a virtual work experience programme in data analytics with Tata.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="open-banner reveal">
+        <h2>Open to Data Analyst Intern &amp; Junior Data Analyst roles</h2>
+        <p>Based in Jamshedpur and open to opportunities in Pune, remote, or hybrid setups. If you're hiring for a data role — or just want to talk SQL, Python and dashboards — I'd love to hear from you.</p>
+        <div class="open-tags">
+          <span class="chip hot">Data Analyst Intern</span>
+          <span class="chip hot">Junior Data Analyst</span>
+          <span class="chip">Pune</span>
+          <span class="chip">Remote</span>
+          <span class="chip">Hybrid</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag">05 · CONTACT</span>
+        <h2>Let's connect</h2>
+        <p>The fastest way to reach me is email or LinkedIn. My projects are linked on GitHub.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card reveal">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </span>
+          <div>
+            <small>Email</small>
+            <b><a href="mailto:alikasif030@gmail.com" style="text-decoration:none">alikasif030@gmail.com</a></b>
+          </div>
+          <button class="copy-btn" id="copyEmail" type="button">Copy</button>
+        </div>
+        <a class="contact-card reveal" href="https://www.linkedin.com/in/kasif-ali-data-analyst/" target="_blank" rel="noopener">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+          </span>
+          <div>
+            <small>LinkedIn</small>
+            <b>kasif-ali-data-analyst</b>
+          </div>
+        </a>
+        <a class="contact-card reveal" href="https://github.com/Kasif-Ali" target="_blank" rel="noopener">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+          </span>
+          <div>
+            <small>GitHub</small>
+            <b>github.com/Kasif-Ali</b>
+          </div>
+        </a>
+        <a class="contact-card reveal" href="mailto:alikasif030@gmail.com?subject=Resume%20Request%20%E2%80%94%20Kasif%20Ali">
+          <span class="contact-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+          </span>
+          <div>
+            <small>Resume</small>
+            <b>Request by email</b>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p><b>Kasif Ali</b> · Aspiring Data Analyst · Jamshedpur, India</p>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="https://www.linkedin.com/in/kasif-ali-data-analyst/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Kasif-Ali" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:alikasif030@gmail.com">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Copy email
+  var btn = document.getElementById('copyEmail');
+  if (btn) {
+    btn.addEventListener('click', function(){
+      var email = 'alikasif030@gmail.com';
+      function done(){
+        btn.textContent = 'Copied';
+        setTimeout(function(){ btn.textContent = 'Copy'; }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch(e) { btn.textContent = email; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  // Reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
